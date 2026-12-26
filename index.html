@@ -26,6 +26,18 @@
         main { flex: 1; overflow-x: hidden; max-width: 100vw; width: 100%; }
         .glow-bg { position: absolute; top: -10%; left: 50%; transform: translateX(-50%); width: 100%; height: 600px; background: radial-gradient(circle, rgba(16,124,16,0.15) 0%, rgba(13,13,13,0) 70%); z-index: 0; pointer-events: none; }
         .game-card { transition: all 0.3s ease; width: 100%; box-sizing: border-box; }
+        .game-grid-title {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.25;
+            height: 2.5em;
+            flex-shrink: 0;
+            text-align: right;
+        }
         .game-card:hover { transform: translateY(-3px); border-color: #107C10; box-shadow: 0 10px 20px -10px rgba(16,124,16,0.3); }
         .loader { border: 4px solid #1a1a1a; border-top: 4px solid #107C10; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -682,7 +694,7 @@
             const sliderClasses = isSlider ? 'flex-none w-[75vw] sm:w-[320px] snap-start' : '';
             const imgHeight = isSlider ? 'h-40 sm:h-56' : 'h-28 sm:h-48';
             const cardPadding = isSlider ? 'p-3 sm:p-5' : 'p-2 sm:p-4';
-            const titleSize = isSlider ? 'text-sm sm:text-lg mt-2' : 'text-[11px] sm:text-base mt-2 mb-1 truncate';
+            const titleSize = isSlider ? 'text-sm sm:text-lg mt-2' : 'text-[11px] sm:text-base mt-2 mb-1 game-grid-title';
             const priceSize = isSlider ? 'text-lg sm:text-2xl' : 'text-sm sm:text-xl';
             const tagContainer = isSlider ? 'gap-1 mb-2 flex-wrap' : 'gap-1 mb-1 flex-wrap';
             const tagSize = isSlider ? 'text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded' : 'text-[8px] sm:text-[10px] px-1 py-0.5 rounded';
@@ -707,7 +719,7 @@
                     </div>
                     ${preOrderBanner}
                     <div class="${cardPadding} flex-grow flex flex-col relative z-10 w-full min-w-0">
-                        <h4 class="${titleSize} font-black text-white break-words w-full" title="${game.title}">${game.title}</h4>
+                        <h4 class="${titleSize} font-black text-white break-words w-full" ${isSlider ? '' : 'dir="auto"'} title="${game.title}">${game.title}</h4>
                         <div class="flex ${tagContainer} w-full">${typeTag}${arabicTag}</div>
                         <div class="mt-auto pt-2 sm:pt-3 border-t border-[#2a2a2a] flex items-center justify-between gap-1 w-full">
                             <div class="min-w-0 flex-1">
